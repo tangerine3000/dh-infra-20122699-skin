@@ -2,7 +2,7 @@
 
 **Project:** Data Handling & Infrastructure for AI  
 **Task:** Predict skin lesion malignancy from dermoscopic images and patient metadata  
-**Status:** Milestone 2 (Data Understanding & Feature Engineering)
+**Status:** Milestone 3 (Model Development & Selection)
 
 ## Quick Links
 
@@ -20,6 +20,11 @@
 **Milestone 3**
 - [View M3 Notebook](notebook-skin-3.ipynb)
 - [Open M3 in Colab](https://colab.research.google.com/github/tangerine3000/dh-infra-20122699-skin/blob/main/notebook-skin-3.ipynb)
+- [Milestone 3 peer-grading rubric](Milestone-3-Peer-Grading-Rubric-Dermalens.md)
+- [M3 implementation prompts](docs/prompts/m3_implementation_prompts.md)
+- [M3 Model Selection & Justification](docs/m3_model_selection.md)
+- [Baseline Model Architecture](docs/baseline_model.md)
+- [M3 Model Card](docs/m3_model_card.md) (generated during notebook run)
 
 - [Milestone 2 peer grading rubric](Milestone-2-Peer-Grading-Rubric-Dermalens.md)
 - [Project definition and requirements](#end-user-requirements)
@@ -90,10 +95,16 @@ Transform
   - image preprocessing and metadata engineering
   - tabular feature encoding, scaling, and imputation
     ↓
+Model (Milestone 3)
+  - Hyperparameter optimization across model families
+  - MLflow experiment tracking
+  - Systematic model selection & evaluation
+    ↓
 Output
   - train/dev/test feature tables
   - metadata and EDA summary artifacts
-  - ready for downstream modelling in Milestone 3
+  - trained models, metrics, and error analysis
+  - model card documentation
 ```
 
 For a fuller project-level design description and pipeline overview, see [docs/pipeline_architecture.md](docs/pipeline_architecture.md).
@@ -150,6 +161,92 @@ After running the notebook, expected output artifacts include:
 - `data/processed/m2_outputs/metadata.json`
 - EDA visualization files such as `eda_class_distribution.png`
 
+## Milestone 3: Model Development & Selection
+
+Milestone 3 implements systematic model selection, hyperparameter optimization, and experimental tracking.
+
+### Key Activities
+
+1. **Model Selection & Comparison**
+   - Candidate 1: Logistic Regression (tabular baseline)
+   - Candidate 2: Tabular MLP (non-linear baseline)
+   - Candidate 3: MobileNetV2 + Tabular Fusion (recommended architecture)
+   - Selection justified in [docs/m3_model_selection.md](docs/m3_model_selection.md)
+
+2. **Systematic Hyperparameter Optimization**
+   - Logistic Regression: 12 configurations (grid search over C, solver, max_iter)
+   - Tabular MLP: 18 configurations (learning rate, hidden units, dropout, batch size)
+   - MobileNetV2: 6 configurations (learning rate, batch size)
+   - Early stopping on validation loss to prevent overfitting
+   - Total: 36+ configurations evaluated
+
+3. **MLOps & Experiment Tracking**
+   - All runs logged to MLflow with parameters and metrics
+   - Validation AUC-ROC as primary selection criterion
+   - Confusion matrices and subgroup error analysis
+   - Reproducible with deterministic seeds (RANDOM_STATE=42)
+
+4. **Model Evaluation**
+   - Dev set (1,001 samples) for hyperparameter tuning
+   - Test set (1,002 samples) for final evaluation on held-out data
+   - No test leakage: test data untouched during training/tuning
+   - Metrics: AUC-ROC, Recall, Precision, F1, Confusion Matrix
+
+5. **Documentation & Reproducibility**
+   - Model card generation with architecture, training data, metrics, limitations
+   - Compute architecture justification (GPU/CPU selection)
+   - Error analysis: misclassification patterns, subgroup performance disparities
+   - All artifacts saved to `m3_artifacts/` directory
+
+### Milestone 3 Outputs
+
+After running `notebook-skin-3.ipynb`, expected artifacts include:
+
+- `m3_artifacts/logreg_grid_results.csv` — All LogReg hyperparameter configurations and metrics
+- `m3_artifacts/mlp_search_results.csv` — All MLP configurations and metrics
+- `m3_artifacts/mobilenet_grid_results.csv` — All MobileNetV2 configurations and metrics
+- `m3_artifacts/three_way_model_comparison.csv` — Best model from each family (AUC, recall, precision)
+- `m3_artifacts/m3_final_results.json` — Selected model, hyperparameters, test metrics
+- `m3_artifacts/model_card_m3.md` — Generated model documentation
+- `m3_artifacts/test_error_analysis.csv` — Predictions and errors on test set
+- `m3_artifacts/subgroup_error_by_sex.csv` — Error rates by demographic subgroup
+- `m3_artifacts/subgroup_error_by_localization.csv` — Error rates by lesion location
+- `m3_artifacts/mlruns/` — MLflow experiment tracking directory (all runs logged)
+- `m3_artifacts/compute_reproducibility_summary.json` — Device, data paths, random seed
+
+### Running Milestone 3
+
+**Prerequisites:**
+- Google Colab with T4 GPU runtime (recommended; CPU feasible but slower)
+- Google Cloud authentication for GCS data access
+- Approximately 1-2 hours total runtime (image loading + 36 model training runs)
+
+**Steps:**
+
+```bash
+# Option A: Google Colab (recommended)
+# 1. Open notebook-skin-3.ipynb in Colab
+# 2. Set runtime to T4 GPU (Runtime → Change runtime type → GPU)
+# 3. Authenticate: Run auth cell
+# 4. Run all cells from top to bottom
+
+# Option B: Local Jupyter (requires GPU for reasonable runtime)
+jupyter notebook notebook-skin-3.ipynb
+```
+
+### Specifications Addressed
+
+- ✅ **AI Model Selection (1.0 pts):** 3 architectures tested, justified, alternatives documented
+- ✅ **Hyperparameter Optimization (1.5 pts):** 36+ configs, grid + random search, validation strategy, no test leakage
+- ✅ **MLOps & Experiment Tracking (1.5 pts):** MLflow logging, runs named, organized for comparison
+- ✅ **Analysis & Conclusions (1.5 pts):** Best model selected by validation evidence, trade-offs documented
+- ✅ **Compute Architecture (1.0 pts):** GPU/CPU recorded, justified, resource evidence provided
+- ✅ **Reproducibility (1.0 pts):** Deterministic seeds, data paths, configs archived
+- ✅ **Model Card (1.0 pts):** Generated with purpose, architecture, training data, evaluation, limitations
+- ✅ **Error Analysis (1.5 pts):** Confusion matrix, subgroup breakdowns, error patterns analyzed
+
+See [docs/specs/m3_spec.md](docs/specs/m3_spec.md) for full grading rubric.
+
 ## Project Structure
 
 ```text
@@ -157,13 +254,31 @@ After running the notebook, expected output artifacts include:
 ├── README.md
 ├── requirements.txt
 ├── config.yaml
-├── notebook-skin-1.ipynb
-├── notebook-skin-2.ipynb
+├── notebook-skin-1.ipynb              # M1: Data acquisition & splitting
+├── notebook-skin-2.ipynb              # M2: EDA & feature engineering
+├── notebook-skin-3.ipynb              # M3: Model selection & hyperparameter optimization
 ├── Dataset_README.md
 ├── docs/
+│   ├── project_definition.md
+│   ├── data_source.md
 │   ├── governance_and_licensing.md
+│   ├── pipeline_architecture.md
 │   ├── reproducibility.md
-│   ├── prompts/
+│   ├── m3_model_selection.md          # M3: Model architecture justification
+│   ├── baseline_model.md              # M3: Architecture plan
+│   ├── specs/
+│   │   ├── m1_spec.md
+│   │   ├── m2_spec.md
+│   │   └── m3_spec.md                 # M3: Grading rubric
+│   └── ...
+├── m3_artifacts/                      # M3: Generated outputs (after notebook run)
+│   ├── logreg_grid_results.csv
+│   ├── mlp_search_results.csv
+│   ├── mobilenet_grid_results.csv
+│   ├── three_way_model_comparison.csv
+│   ├── model_card_m3.md
+│   ├── test_error_analysis.csv
+│   ├── mlruns/                        # MLflow tracking
 │   └── ...
 ├── images/
 └── data/

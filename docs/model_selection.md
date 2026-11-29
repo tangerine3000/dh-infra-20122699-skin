@@ -257,9 +257,60 @@ Combined (1299-dim) → Dense(256, ReLU) → Dropout(0.5)
 - Precision: 0.45–0.60 (target ≥ 0.50)
 - Training time: ~6 hours on GPU
 
+## 5. Training Decision Rationale
+
+### Class Weighting
+
+Dermalens contains approximately 80.5% benign and 19.5% malignant lesions. A
+model trained without class weighting can achieve apparently acceptable
+accuracy while predicting the benign majority class too often and missing
+malignant lesions.
+
+Weighted binary cross-entropy gives malignant examples a higher contribution
+to the loss. This reflects the higher clinical cost of a false negative,
+where a malignant lesion is predicted as benign. Class weighting is not
+intended to replace threshold calibration, but it encourages the model to
+learn a decision boundary that retains useful sensitivity.
+
+The weight was calculated from the training partition only, not the
+development or test partitions:
+
+```text
+malignant weight = benign training samples / malignant training samples
+```
+
+This prevents class-distribution information from influencing model selection
+through the development or test sets.
+
+### Early Stopping
+
+Early stopping is used to prevent unnecessary optimization when validation
+performance stops improving. The training loop monitors validation loss and
+stops after five consecutive epochs without improvement. The configuration
+with the lowest observed validation loss is retained for final evaluation.
+
+Early stopping is appropriate because the 10,015-image dataset is moderate in
+size and all candidate architectures have enough capacity to overfit after
+several epochs. It also limits GPU cost and training time. It does not replace
+validation-based hyperparameter selection or the held-out test evaluation.
+
+### Threshold of 0.5
+
+The final sigmoid or probability output is converted to a binary prediction
+using a threshold of 0.5 for the baseline comparison. This threshold provides
+a transparent, reproducible starting point and allows precision, recall, F1,
+and the confusion matrix to be compared across candidate models.
+
+The observed Tabular MLP run reached 82.56% recall but 39.66% precision at
+this threshold, producing 34 false negatives and 245 false positives on the
+test set. This trade-off shows that 0.5 is not necessarily an optimal clinical
+operating point. Future work should calibrate the threshold using development
+data and choose it according to an explicit cost or minimum-recall requirement.
+The test set must remain untouched during threshold selection.
+
 ---
 
-## 5. References
+## 6. References
 
 - MobileNetV2: Sandler et al., "MobileNetV2: Inverted Residuals and Linear Bottlenecks," CVPR 2018
 - Transfer Learning in Medical Imaging: Raghu et al., "Transfusion: Understanding Transfer Learning with Applications to Medical Imaging," arXiv:1902.07208
