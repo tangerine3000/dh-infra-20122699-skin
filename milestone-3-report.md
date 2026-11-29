@@ -1,6 +1,6 @@
 # Milestone 3 Report: Model Development & Selection
 Student: Tanya Vo
-Student ID: 
+Student ID: 20122699
 ## Dermalens Skin Lesion Malignancy Classification
 
 **Project:** Data Handling & Infrastructure for AI  
