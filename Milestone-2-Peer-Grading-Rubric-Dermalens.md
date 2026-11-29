@@ -47,10 +47,10 @@ This repository was evaluated against the rubric using the project documentation
 
 | Criterion | Weight | Score awarded | Evidence |
 |---|---:|---:|---|
-| Project definition and development | 5 | 82/100 | The task, scope, and milestone structure are clearly defined in [README.md](README.md), [notebook-skin.ipynb](notebook-skin.ipynb), and [notebook-skin-2.ipynb](notebook-skin-2.ipynb). The project now includes a clear end-user requirement section in [README.md](README.md). |
+| Project definition and development | 5 | 82/100 | The task, scope, and milestone structure are clearly defined in [README.md](README.md), [notebook-skin-1.ipynb](notebook-skin-1.ipynb), and [notebook-skin-2.ipynb](notebook-skin-2.ipynb). The project now includes a clear end-user requirement section in [README.md](README.md). |
 | Data provenance, governance and ethics | 15 | 90/100 | Source ownership, licensing, privacy, bias, and risk are documented in [docs/governance_and_licensing.md](docs/governance_and_licensing.md) and [docs/data_source.md](docs/data_source.md). |
 | Data understanding and EDA | 20 | 89/100 | Purposeful EDA is included in [notebook-skin-2.ipynb](notebook-skin-2.ipynb), covering class balance, age, sex, and lesion-location analysis with interpretation. |
-| Pipeline architecture and storage design | 15 | 85/100 | Storage and processing rationale is described in [notebook-skin.ipynb](notebook-skin.ipynb) and [config.yaml](config.yaml), including GCS, Parquet, and versioned data layout. |
+| Pipeline architecture and storage design | 15 | 85/100 | Storage and processing rationale is described in [notebook-skin-1.ipynb](notebook-skin-1.ipynb) and [config.yaml](config.yaml), including GCS, Parquet, and versioned data layout. |
 | Pipeline implementation | 25 | 80/100 | The notebook implements validation, preprocessing, and feature engineering in [notebook-skin-2.ipynb](notebook-skin-2.ipynb). Explicit checks for required fields and leakage are present. |
 | Reproducibility, repository and documentation | 10 | 88/100 | Setup and reproduction guidance are provided in [README.md](README.md), [docs/reproducibility.md](docs/reproducibility.md), and [requirements.txt](requirements.txt). |
 | Next-step plan | 10 | 84/100 | The project identifies class imbalance, augmentation, and missing-value handling as next steps in [notebook-skin-2.ipynb](notebook-skin-2.ipynb). |

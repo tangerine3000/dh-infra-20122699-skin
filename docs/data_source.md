@@ -128,7 +128,7 @@ gs://dermalens-skin/datasets/v1/
 ## Reproducibility
 
 **To Reproduce:**
-1. Run Milestone 1 notebook (`notebook-skin.ipynb`)
+1. Run Milestone 1 notebook (`notebook-skin-1.ipynb`)
 2. Pinned HF revision ensures identical source data
 3. Seed=42 ensures identical splits
 4. Manifest includes all parameters and library versions

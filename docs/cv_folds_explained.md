@@ -49,6 +49,6 @@ Using separate fold shards makes the workflow easier to audit and more consisten
 
 This design is reflected in the project notebook and storage documentation, including:
 
-- [notebook-skin.ipynb](../notebook-skin.ipynb)
+- [notebook-skin-1.ipynb](../notebook-skin-1.ipynb)
 - [config.yaml](../config.yaml)
 - [docs/pipeline_architecture.md](pipeline_architecture.md)

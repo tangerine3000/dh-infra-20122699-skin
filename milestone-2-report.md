@@ -154,7 +154,7 @@ The repository includes EDA outputs and code-based analysis in [notebook-skin-2.
 ### Repository evidence for required items
 - README with project purpose, data source, environment setup, and exact run instructions: [README.md](README.md)
 - Dependency specification: [requirements.txt](requirements.txt)
-- Data acquisition and validation workflow: [notebook-skin.ipynb](notebook-skin.ipynb) and [notebook-skin-2.ipynb](notebook-skin-2.ipynb)
+- Data acquisition and validation workflow: [notebook-skin-1.ipynb](notebook-skin-1.ipynb) and [notebook-skin-2.ipynb](notebook-skin-2.ipynb)
 - Data cleaning and transformation stages: [notebook-skin-2.ipynb](notebook-skin-2.ipynb)
 - EDA: [notebook-skin-2.ipynb](notebook-skin-2.ipynb)
 - Clear folder structure and project layout: [README.md](README.md)

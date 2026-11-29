@@ -10,12 +10,17 @@
 - [GitHub Repository](https://github.com/tangerine3000/dh-infra-20122699-skin)
 
 **Milestone 1**
-- [View M1 Notebook](notebook-skin.ipynb)
-- [Open M1 in Colab](https://colab.research.google.com/github/tangerine3000/dh-infra-20122699-skin/blob/main/notebook-skin.ipynb)
+- [View M1 Notebook](notebook-skin-1.ipynb)
+- [Open M1 in Colab](https://colab.research.google.com/github/tangerine3000/dh-infra-20122699-skin/blob/main/notebook-skin-1.ipynb)
 
 **Milestone 2**
 - [View M2 Notebook](notebook-skin-2.ipynb)
 - [Open M2 in Colab](https://colab.research.google.com/github/tangerine3000/dh-infra-20122699-skin/blob/main/notebook-skin-2.ipynb)
+
+**Milestone 3**
+- [View M3 Notebook](notebook-skin-3.ipynb)
+- [Open M3 in Colab](https://colab.research.google.com/github/tangerine3000/dh-infra-20122699-skin/blob/main/notebook-skin-3.ipynb)
+
 - [Milestone 2 peer grading rubric](Milestone-2-Peer-Grading-Rubric-Dermalens.md)
 - [Project definition and requirements](#end-user-requirements)
 - [Data source and provenance](docs/data_source.md)
@@ -152,7 +157,7 @@ After running the notebook, expected output artifacts include:
 ├── README.md
 ├── requirements.txt
 ├── config.yaml
-├── notebook-skin.ipynb
+├── notebook-skin-1.ipynb
 ├── notebook-skin-2.ipynb
 ├── Dataset_README.md
 ├── docs/
