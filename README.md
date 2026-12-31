@@ -22,9 +22,14 @@
 - [Open M3 in Colab](https://colab.research.google.com/github/tangerine3000/dh-infra-20122699-skin/blob/main/notebook-skin-3.ipynb)
 - [Milestone 3 peer-grading rubric](Milestone-3-Peer-Grading-Rubric-Dermalens.md)
 - [M3 implementation prompts](docs/prompts/m3_implementation_prompts.md)
-- [M3 Model Selection & Justification](docs/m3_model_selection.md)
+- [M3 Model Selection & Justification](docs/model_selection.md)
 - [Baseline Model Architecture](docs/baseline_model.md)
-- [M3 Model Card](docs/m3_model_card.md) (generated during notebook run)
+- [M3 Model Card](docs/model_card.md)
+
+**Milestone 4**
+- [Sprint 4 implementation guide](docs/sprint4_inference_continuous_training.md)
+- [View M4 Notebook](notebook-skin-4.ipynb)
+- [Open M4 in Colab](https://colab.research.google.com/github/tangerine3000/dh-infra-20122699-skin/blob/main/notebook-skin-4.ipynb)
 
 - [Milestone 2 peer grading rubric](Milestone-2-Peer-Grading-Rubric-Dermalens.md)
 - [Project definition and requirements](#end-user-requirements)
@@ -171,7 +176,7 @@ Milestone 3 implements systematic model selection, hyperparameter optimization, 
    - Candidate 1: Logistic Regression (tabular baseline)
    - Candidate 2: Tabular MLP (non-linear baseline)
    - Candidate 3: MobileNetV2 + Tabular Fusion (recommended architecture)
-   - Selection justified in [docs/m3_model_selection.md](docs/m3_model_selection.md)
+   - Selection justified in [docs/model_selection.md](docs/model_selection.md)
 
 2. **Systematic Hyperparameter Optimization**
    - Logistic Regression: 12 configurations (grid search over C, solver, max_iter)
@@ -247,6 +252,32 @@ jupyter notebook notebook-skin-3.ipynb
 
 See [docs/specs/m3_spec.md](docs/specs/m3_spec.md) for full grading rubric.
 
+## Milestone 4: Scalable Inference and Continuous Training
+
+Sprint 4 code is implemented as runnable scripts and a FastAPI service, based on the Lab 10/11/12 workflow:
+
+- Notebook workflow: `notebook-skin-4.ipynb`
+- API service: `sprint4/api.py`
+- Champion training: `scripts/sprint4_train_champion.py`
+- Retraining and challenger comparison: `scripts/sprint4_retrain_and_compare.py`
+- Load testing: `scripts/sprint4_load_test.py`
+- Rollback: `scripts/sprint4_rollback.py`
+
+### Quick start
+
+```bash
+# 1) Train and promote champion model
+python scripts/sprint4_train_champion.py --version v1
+
+# 2) Start inference API (worker-based serving)
+uvicorn sprint4.api:app --host 0.0.0.0 --port 8000 --workers 2
+
+# 3) Run load tests (latency + throughput evidence)
+python scripts/sprint4_load_test.py --base-url http://127.0.0.1:8000 --users 1,5,10,20 --duration-seconds 20
+```
+
+For full instructions and rubric mapping, see [docs/sprint4_inference_continuous_training.md](docs/sprint4_inference_continuous_training.md).
+
 ## Project Structure
 
 ```text
@@ -257,6 +288,7 @@ See [docs/specs/m3_spec.md](docs/specs/m3_spec.md) for full grading rubric.
 ├── notebook-skin-1.ipynb              # M1: Data acquisition & splitting
 ├── notebook-skin-2.ipynb              # M2: EDA & feature engineering
 ├── notebook-skin-3.ipynb              # M3: Model selection & hyperparameter optimization
+├── notebook-skin-4.ipynb              # M4: Inference, load testing, continuous training
 ├── Dataset_README.md
 ├── docs/
 │   ├── project_definition.md
@@ -264,13 +296,25 @@ See [docs/specs/m3_spec.md](docs/specs/m3_spec.md) for full grading rubric.
 │   ├── governance_and_licensing.md
 │   ├── pipeline_architecture.md
 │   ├── reproducibility.md
-│   ├── m3_model_selection.md          # M3: Model architecture justification
+│   ├── model_selection.md             # M3: Model architecture justification
 │   ├── baseline_model.md              # M3: Architecture plan
+│   ├── model_card.md                  # M3: model card
+│   ├── sprint4_inference_continuous_training.md
 │   ├── specs/
 │   │   ├── m1_spec.md
 │   │   ├── m2_spec.md
 │   │   └── m3_spec.md                 # M3: Grading rubric
 │   └── ...
+├── sprint4/
+│   ├── api.py
+│   ├── bundle_io.py
+│   ├── modeling.py
+│   └── registry.py
+├── scripts/
+│   ├── sprint4_train_champion.py
+│   ├── sprint4_retrain_and_compare.py
+│   ├── sprint4_load_test.py
+│   └── sprint4_rollback.py
 ├── m3_artifacts/                      # M3: Generated outputs (after notebook run)
 │   ├── logreg_grid_results.csv
 │   ├── mlp_search_results.csv

@@ -43,3 +43,13 @@ Before sharing or running a final notebook:
 - Save generated artifacts under versioned directories such as `data/processed/` or `datasets/v1/`.
 - Prefer `git status` and commit history to track reproducibility changes.
 - Treat raw data as immutable and create new processed outputs when the pipeline changes.
+
+## Sprint 4 reproducibility additions
+
+- Keep all serving and retraining outputs under `artifacts/sprint4/`:
+  - model bundles by version: `artifacts/sprint4/models/<version>/`
+  - registry state: `artifacts/sprint4/model_registry.json`
+  - load-test outputs: `artifacts/sprint4/load_tests/*.json` and `*.csv`
+- Keep the test split unchanged when retraining (`features_test.parquet`).
+- Record promotion/rollback decisions in the registry history.
+- Store champion/challenger comparison reports for each retraining iteration.
