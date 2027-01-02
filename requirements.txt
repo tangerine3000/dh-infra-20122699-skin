@@ -3,7 +3,7 @@ numpy==2.2.1
 pyarrow==18.1.0
 scikit-learn==1.6.1
 google-cloud-storage==2.10.0
-google-cloud-auth==2.23.0
+google-auth==2.23.0
 gcsfs==2023.9.2
 jupyter==1.0.0
 jupyterlab==4.0.6

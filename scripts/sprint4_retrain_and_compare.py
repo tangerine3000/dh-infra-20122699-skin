@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -57,6 +58,38 @@ def main() -> None:
         raise ValueError(f"New data missing required columns: {sorted(missing)}")
     if new_df.empty:
         raise ValueError("New data is empty.")
+    unknown_features = sorted(
+        set(new_df.columns)
+        - set(feature_names)
+        - {"label", "image_id", "lesion_id"}
+    )
+    if unknown_features:
+        raise ValueError(f"New data contains features outside the existing contract: {unknown_features}")
+    if new_df["label"].isna().any():
+        raise ValueError("New data contains null labels.")
+    labels = set(pd.to_numeric(new_df["label"], errors="coerce").dropna().astype(int).tolist())
+    if not labels or not labels.issubset({0, 1}):
+        raise ValueError("New data labels must contain only binary values 0 and 1.")
+    if len(labels) < 2:
+        raise ValueError("New data must contain both label classes.")
+
+    for split_name, split_df in (("train", train_df), ("dev", dev_df), ("test", test_df)):
+        if split_df.empty:
+            raise ValueError(f"{split_name} split is empty.")
+        if "label" not in split_df:
+            raise ValueError(f"{split_name} split is missing required 'label' column.")
+    for id_column in ("image_id", "lesion_id"):
+        if id_column not in test_df:
+            continue
+        test_ids = set(test_df[id_column].dropna())
+        for split_name, split_df in (("train", train_df), ("dev", dev_df), ("new-data", new_df)):
+            if id_column not in split_df:
+                continue
+            overlap = set(split_df[id_column].dropna()) & test_ids
+            if overlap:
+                raise ValueError(
+                    f"Held-out test split overlaps with {split_name} data by {id_column}."
+                )
 
     extended_train = pd.concat([train_df, new_df], ignore_index=True)
     result = train_with_dev_selection(extended_train, dev_df)
@@ -120,6 +153,11 @@ def main() -> None:
         "champion_version_before": active_version,
         "challenger_version": args.version,
         "new_rows": int(len(new_df)),
+        "held_out_test": {
+            "path": str(Path(args.test)),
+            "rows": int(len(test_df)),
+            "sha256": hashlib.sha256(Path(args.test).read_bytes()).hexdigest(),
+        },
         "champion_test_metrics": champion_metrics,
         "challenger_test_metrics": challenger_metrics,
         "auc_delta": auc_delta,
